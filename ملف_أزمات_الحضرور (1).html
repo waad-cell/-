@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملف الأزمات - مدرسة الحضرور</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #922B21; --red-light: #FADBD8; --red-mid: #C0392B;
+    --blue: #1A5276; --blue-light: #D6EAF8; --blue-mid: #2471A3;
+    --orange: #E67E22; --orange-light: #FDEBD0;
+    --green: #1E8449; --green-light: #D5F5E3;
+    --dark: #1C2833; --gray: #F4F6F7; --white: #fff;
+    --border: #E5E8E8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Tajawal', sans-serif; background: #F0F3F4; color: var(--dark); direction: rtl; }
+
+  /* ── sidebar ── */
+  .sidebar {
+    position: fixed; right: 0; top: 0; height: 100vh; width: 240px;
+    background: var(--red); overflow-y: auto; z-index: 100;
+    display: flex; flex-direction: column;
+  }
+  .sidebar-logo {
+    padding: 20px 16px 14px; border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .sidebar-logo h1 { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.5; }
+  .sidebar-logo p { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .sidebar-logo .badge {
+    display: inline-block; margin-top: 8px; background: var(--orange);
+    color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 20px;
+  }
+  .nav-section { padding: 12px 0; }
+  .nav-section-title {
+    font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.45);
+    padding: 0 16px 6px; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 16px;
+    color: rgba(255,255,255,0.8); font-size: 13px; cursor: pointer;
+    border-right: 3px solid transparent; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-item.active { background: rgba(255,255,255,0.15); color: #fff; border-right-color: var(--orange); }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .sidebar-footer {
+    margin-top: auto; padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 11px; color: rgba(255,255,255,0.6);
+  }
+  .print-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 12px;
+    font-family: 'Tajawal', sans-serif; margin-top: 8px; width: 100%;
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── main ── */
+  .main { margin-right: 240px; min-height: 100vh; }
+
+  /* ── top bar ── */
+  .topbar {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 12px 28px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-title { font-size: 15px; font-weight: 700; color: var(--red); }
+  .topbar-meta { font-size: 12px; color: #777; display: flex; gap: 16px; }
+  .topbar-meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* ── content ── */
+  .content { padding: 28px; max-width: 920px; }
+
+  /* ── hero / cover ── */
+  .hero {
+    background: linear-gradient(135deg, var(--red) 0%, #6B1A14 100%);
+    border-radius: 16px; padding: 36px 36px 32px; margin-bottom: 24px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; left: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -40px; right: 40px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9);
+    font-size: 11px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero h2 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 24px; }
+  .hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+  .hero-card {
+    background: rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-card label { font-size: 10px; color: rgba(255,255,255,0.6); display: block; margin-bottom: 4px; }
+  .hero-card span { font-size: 14px; font-weight: 700; color: #fff; }
+  .crisis-icons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .crisis-icon {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.15); flex: 1; min-width: 70px;
+  }
+  .crisis-icon span:first-child { font-size: 22px; }
+  .crisis-icon span:last-child { font-size: 10px; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  /* ── section ── */
+  .section { margin-bottom: 24px; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--red-light);
+  }
+  .section-num {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--red);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; flex-shrink: 0;
+  }
+  .section-title { font-size: 18px; font-weight: 800; color: var(--red); }
+  .section-icon { font-size: 22px; }
+
+  /* ── card ── */
+  .card {
+    background: var(--white); border-radius: 12px; border: 1px solid var(--border);
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .card-title::before { content: '◆'; color: var(--blue); font-size: 10px; }
+
+  /* ── alert boxes ── */
+  .alert {
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { font-size: 13px; font-weight: 600; line-height: 1.6; }
+  .alert-red { background: var(--red-light); border-right: 4px solid var(--red-mid); }
+  .alert-red .alert-text { color: var(--red); }
+  .alert-orange { background: var(--orange-light); border-right: 4px solid var(--orange); }
+  .alert-orange .alert-text { color: #8B4513; }
+  .alert-blue { background: var(--blue-light); border-right: 4px solid var(--blue-mid); }
+  .alert-blue .alert-text { color: var(--blue); }
+
+  /* ── steps table ── */
+  .steps { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+  .step-row { display: flex; align-items: stretch; }
+  .step-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .step-num {
+    width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; color: #fff; flex-shrink: 0;
+  }
+  .step-odd .step-num { background: var(--red-mid); }
+  .step-even .step-num { background: var(--red); }
+  .step-text {
+    flex: 1; padding: 11px 14px; font-size: 13px; line-height: 1.6;
+    display: flex; align-items: center;
+  }
+  .step-odd .step-text { background: var(--red-light); }
+  .step-even .step-text { background: var(--gray); }
+
+  /* ── roles table ── */
+  .roles-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+  .roles-table th { background: var(--red); color: #fff; padding: 10px 14px; font-size: 13px; text-align: right; }
+  .roles-table td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:nth-child(odd) td { background: var(--white); }
+  .roles-table tr:nth-child(even) td { background: var(--gray); }
+  .roles-table .role-name { font-weight: 700; color: var(--blue); }
+
+  /* ── emergency contacts ── */
+  .contacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .contact-card {
+    background: var(--white); border-radius: 10px; border: 1px solid var(--border);
+    padding: 14px; text-align: center;
+  }
+  .contact-number { font-size: 24px; font-weight: 800; color: var(--red); direction: ltr; }
+  .contact-name { font-size: 12px; color: var(--dark); margin-top: 4px; font-weight: 600; }
+  .contact-note { font-size: 11px; color: #888; margin-top: 2px; }
+  .contact-card.main { border-color: var(--red); background: var(--red-light); }
+  .contact-card.main .contact-name { color: var(--red); }
+
+  /* ── checklist ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 4px;
+    flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .check-box.checked { background: var(--green); border-color: var(--green); }
+  .check-box.checked::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 700; }
+
+  /* ── bullet list ── */
+  .bullet-list { list-style: none; }
+  .bullet-list li {
+    padding: 7px 0; font-size: 13px; line-height: 1.6;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .bullet-list li::before { content: '•'; color: var(--red); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── warning level badges ── */
+  .level-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+  .level-table th { background: var(--red); color: #fff; padding: 10px 14px; font-size: 13px; text-align: right; }
+  .level-table td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .level-table tr:last-child td { border-bottom: none; }
+  .level-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  }
+  .level-warning { background: #FFF3CD; color: #856404; }
+  .level-danger { background: var(--orange-light); color: #8B4513; }
+  .level-critical { background: var(--red-light); color: var(--red); }
+
+  /* ── subsection header ── */
+  .sub-header {
+    font-size: 14px; font-weight: 700; color: var(--blue);
+    margin: 16px 0 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .sub-header::after { content: ''; flex: 1; height: 1px; background: var(--blue-light); }
+
+  /* ── three column ── */
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .role-col { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 14px; }
+  .role-col-head {
+    font-size: 13px; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 2px solid; display: flex; align-items: center; gap: 6px;
+  }
+  .role-col-head.school { color: var(--blue); border-color: var(--blue); }
+  .role-col-head.student { color: var(--green); border-color: var(--green); }
+  .role-col-head.family { color: #6C3483; border-color: #6C3483; }
+
+  /* ── print ── */
+  @media print {
+    .sidebar, .topbar, .print-btn { display: none !important; }
+    .main { margin-right: 0; }
+    .content { padding: 0; max-width: 100%; }
+    .hero { background: var(--red) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { page-break-inside: avoid; }
+    body { background: #fff; }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { width: 200px; }
+    .main { margin-right: 200px; }
+    .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+    .three-col { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>مدرسة الحضرور<br>الابتدائية والمتوسطة</h1>
+    <p>ملف الأزمات المدرسية</p>
+    <span class="badge">١٤٤٦ - ١٤٤٧ هـ</span>
+  </div>
+
+  <nav class="nav-section">
+    <div class="nav-section-title">الأقسام</div>
+    <a href="#s1" class="nav-item active"><span class="nav-icon">📋</span> المقدمة والأهداف</a>
+    <a href="#s2" class="nav-item"><span class="nav-icon">👥</span> فريق إدارة الأزمات</a>
+    <a href="#s3" class="nav-item"><span class="nav-icon">🔥</span> خطة الحريق</a>
+    <a href="#s4" class="nav-item"><span class="nav-icon">🌧️</span> الأمطار</a>
+    <a href="#s5" class="nav-item"><span class="nav-icon">🏥</span> الحالات الطبية</a>
+    <a href="#s6" class="nav-item"><span class="nav-icon">🚨</span> الحوادث الأمنية</a>
+    <a href="#s7" class="nav-item"><span class="nav-icon">💨</span> تسرب الغاز</a>
+    <a href="#s8" class="nav-item"><span class="nav-icon">🌧️</span> الأجواء الماطرة</a>
+    <a href="#s9" class="nav-item"><span class="nav-icon">🌪️</span> الرياح والغبار</a>
+    <a href="#s10" class="nav-item"><span class="nav-icon">📞</span> أرقام الطوارئ</a>
+    <a href="#s11" class="nav-item"><span class="nav-icon">✅</span> قائمة التحقق</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div>منسقة الأمن: <strong>فاطمة باصبرين</strong></div>
+    <div style="margin-top:4px">مديرة المدرسة: <strong>فاطمة صميلي</strong></div>
+    <button class="print-btn" onclick="window.print()">🖨️ طباعة الملف</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <span class="topbar-title">ملف الأزمات — مدرسة الحضرور الابتدائية والمتوسطة</span>
+    <div class="topbar-meta">
+      <span>🔒 للاستخدام الداخلي فقط</span>
+      <span>📅 ١٤٤٦ - ١٤٤٧ هـ</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-badge">🏫 وثيقة رسمية معتمدة</div>
+      <h2>ملف الأزمات المدرسية</h2>
+      <p>دليل إدارة الطوارئ والمخاطر — مواجهة المواقف واتخاذ القرارات</p>
+      <div class="hero-grid">
+        <div class="hero-card"><label>مديرة المدرسة</label><span>فاطمة صميلي</span></div>
+        <div class="hero-card"><label>منسقة الأمن والسلامة</label><span>فاطمة باصبرين</span></div>
+      </div>
+      <div class="crisis-icons">
+        <div class="crisis-icon"><span>🔥</span><span>حريق</span></div>
+        <div class="crisis-icon"><span>🌊</span><span>سيول</span></div>
+        <div class="crisis-icon"><span>⚡</span><span>رياح</span></div>
+        <div class="crisis-icon"><span>🚨</span><span>أمنية</span></div>
+        <div class="crisis-icon"><span>🏥</span><span>طبية</span></div>
+        <div class="crisis-icon"><span>💨</span><span>غاز</span></div>
+      </div>
+    </div>
+
+    <!-- S1 -->
+    <div class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">١</div>
+        <span class="section-icon">📋</span>
+        <h3 class="section-title">مقدمة وأهداف ملف الأزمات</h3>
+      </div>
+      <div class="card">
+        <p style="font-size:13px;line-height:1.8;color:#444;margin-bottom:14px">يُعدّ هذا الملف الدليل المرجعي الشامل لإدارة الأزمات والطوارئ في مدرسة الحضرور الابتدائية والمتوسطة، ويهدف إلى تمكين مديرة المدرسة ومنسوباتها من التعامل الفعّال مع مختلف المواقف الطارئة وفق إجراءات واضحة، بما يتوافق مع توجيهات وزارة التعليم والدفاع المدني السعودي.</p>
+        <div class="card-title">أهداف الملف</div>
+        <ul class="bullet-list">
+          <li>حماية الطالبات ومنسوبات المدرسة وضمان سلامتهن في جميع الأحوال</li>
+          <li>تقليل الإصابات والخسائر البشرية والمادية إلى أدنى مستوى ممكن</li>
+          <li>ضمان سرعة الإخلاء والتنظيم الفعّال في حالات الطوارئ</li>
+          <li>تعزيز الوعي والإرشاد لدى جميع المنسوبات وقت الطوارئ</li>
+          <li>رفع مستوى الجاهزية والاستعداد المسبق لمواجهة الأزمات</li>
+          <li>توفير آليات واضحة لاتخاذ القرارات في مواقف الضغط</li>
+        </ul>
+      </div>
+      <div class="alert alert-orange">
+        <span class="alert-icon">⚡</span>
+        <span class="alert-text">السلامة أولاً &nbsp;|&nbsp; السرعة في التصرف &nbsp;|&nbsp; الهدوء والتنظيم &nbsp;|&nbsp; التواصل الفعّال &nbsp;|&nbsp; التوثيق الدقيق</span>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">٢</div>
+        <span class="section-icon">👥</span>
+        <h3 class="section-title">فريق إدارة الأزمات</h3>
+      </div>
+      <table class="roles-table">
+        <thead><tr><th style="width:35%">الجهة / الشخص</th><th>المهام والمسؤوليات</th></tr></thead>
+        <tbody>
+          <tr><td class="role-name">مديرة المدرسة<br><small style="color:#888;font-weight:400">فاطمة صميلي</small></td><td>قيادة فريق الأزمات واتخاذ القرار النهائي، والتواصل مع إدارة التعليم والجهات الخارجية</td></tr>
+          <tr><td class="role-name">منسقة الأمن والسلامة<br><small style="color:#888;font-weight:400">فاطمة باصبرين</small></td><td>تنسيق عمليات الإخلاء والإشراف على تنفيذ خطة الأزمات وتوثيق الحوادث</td></tr>
+          <tr><td class="role-name">المرشدة الطلابية</td><td>الدعم النفسي للطالبات وإدارة الذعر الجماعي وضمان الاستقرار النفسي</td></tr>
+          <tr><td class="role-name">الأخصائية الاجتماعية</td><td>متابعة الطالبات ذوات الاحتياجات الخاصة والتواصل مع أولياء الأمور</td></tr>
+          <tr><td class="role-name">المسعفة المدرسية</td><td>تقديم الإسعافات الأولية والتنسيق مع الهلال الأحمر عند الحاجة</td></tr>
+          <tr><td class="role-name">معلمات الفصول</td><td>الإشراف على طالبات الفصل وتنظيم الإخلاء بشكل منظم وهادئ</td></tr>
+          <tr><td class="role-name">موظفة الاستقبال</td><td>استقبال أولياء الأمور والمحارم وتنظيم عمليات التسليم وفق الإجراءات الرسمية</td></tr>
+          <tr><td class="role-name">أمن المدرسة</td><td>تأمين مداخل المدرسة ومنع الدخول غير المصرح به والتنسيق مع الجهات الأمنية</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- S3 -->
+    <div class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">٣</div>
+        <span class="section-icon">🔥</span>
+        <h3 class="section-title">خطة الاستجابة لحريق المدرسة</h3>
+      </div>
+      <div class="card">
+        <div class="card-title">أسباب الحريق الشائعة</div>
+        <ul class="bullet-list">
+          <li>عطل كهربائي في الأسلاك أو المعدات</li>
+          <li>إهمال في التعامل مع المواد القابلة للاشتعال</li>
+          <li>حريق في المختبرات أو مرافق الطعام</li>
+          <li>ارتفاع درجات الحرارة الصيفية</li>
+        </ul>
+      </div>
+      <div class="sub-header">خطوات الاستجابة الفورية</div>
+      <div class="steps">
+        <div class="step-row step-odd"><div class="step-num">١</div><div class="step-text">تفعيل إنذار الحريق فوراً والتأكد من سماعه في جميع أرجاء المبنى</div></div>
+        <div class="step-row step-even"><div class="step-num">٢</div><div class="step-text">الاتصال بالدفاع المدني <strong>998</strong> وإبلاغ مديرة المدرسة والمنسقة فوراً</div></div>
+        <div class="step-row step-odd"><div class="step-num">٣</div><div class="step-text">إغلاق الأبواب والنوافذ عند الإخلاء للحد من انتشار الدخان والنيران</div></div>
+        <div class="step-row step-even"><div class="step-num">٤</div><div class="step-text">توجيه الطالبات عبر مخارج الطوارئ المحددة مع التهدئة ومنع الهرج</div></div>
+        <div class="step-row step-odd"><div class="step-num">٥</div><div class="step-text">التجمع في نقطة التجمع الرئيسية خارج المبنى وحساب أعداد الطالبات</div></div>
+        <div class="step-row step-even"><div class="step-num">٦</div><div class="step-text">عدم استخدام المصاعد نهائياً أثناء الإخلاء</div></div>
+        <div class="step-row step-odd"><div class="step-num">٧</div><div class="step-text">إبلاغ الدفاع المدني بأي طالبة أو موظفة لم تتمكن من الإخلاء</div></div>
+        <div class="step-row step-even"><div class="step-num">٨</div><div class="step-text">الانتظار حتى يصل ولي الأمر أو المحرم لاستلام الطالبات رسمياً</div></div>
+        <div class="step-row step-odd"><div class="step-num">٩</div><div class="step-text">توثيق الحادثة وإعداد تقرير فوري لإدارة تعليم المنطقة</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">احتياطات وقائية مسبقة</div>
+        <ul class="bullet-list">
+          <li>إجراء تدريبات دورية للإخلاء مرة كل فصل دراسي على الأقل</li>
+          <li>فحص دوري لطفايات الحريق والتأكد من صلاحيتها</li>
+          <li>تحديد مخارج الطوارئ بلافتات واضحة ومضيئة</li>
+          <li>تدريب المنسوبات على استخدام طفايات الحريق</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">٤</div>
+        <span class="section-icon">🌊</span>
+        <h3 class="section-title">خطة الاستجابة للأمطار</h3>
+      </div>
+      <div class="sub-header">مستويات التنبيه</div>
+      <table class="level-table">
+        <thead><tr><th>المستوى</th><th>الوصف</th><th>الإجراء المطلوب</th></tr></thead>
+        <tbody>
+          <tr><td><span class="level-badge level-warning">تنبيه</span></td><td>أمطار متوقعة خفيفة إلى متوسطة</td><td>متابعة النشرات وإبلاغ المنسوبات</td></tr>
+          <tr><td><span class="level-badge level-danger">تحذير</span></td><td>أمطار غزيرة وسيول محتملة</td><td>الاستعداد وإبلاغ أولياء الأمور</td></tr>
+          <tr><td><span class="level-badge level-critical">طوارئ</span></td><td>فيضانات وسيول نشطة</td><td>الإخلاء الفوري وإغلاق المدرسة</td></tr>
+        </tbody>
+      </table>
+      <div class="sub-header">خطوات الاستجابة للأمطار</div>
+      <div class="steps">
+        <div class="step-row step-odd"><div class="step-num">١</div><div class="step-text">متابعة تنبيهات هيئة الأرصاد وإبلاغ إدارة المدرسة فور صدور التحذير</div></div>
+        <div class="step-row step-even"><div class="step-num">٢</div><div class="step-text">التواصل الفوري مع إدارة تعليم المنطقة للحصول على التوجيهات الرسمية</div></div>
+        <div class="step-row step-odd"><div class="step-num">٣</div><div class="step-text">إرسال تنبيهات لأولياء الأمور وتنظيم استلامهم للطالبات عبر المحارم المعتمدين</div></div>
+        <div class="step-row step-even"><div class="step-num">٤</div><div class="step-text">إبعاد الطالبات عن الأماكن المنخفضة والأقبية والمواقع المحاذية للأودية</div></div>
+        <div class="step-row step-odd"><div class="step-num">٥</div><div class="step-text">قطع التيار الكهربائي في المناطق المعرضة للمياه فوراً</div></div>
+        <div class="step-row step-even"><div class="step-num">٦</div><div class="step-text">توجيه الجميع للطوابق العلوية إذا استمر ارتفاع منسوب المياه</div></div>
+        <div class="step-row step-odd"><div class="step-num">٧</div><div class="step-text">عدم السماح لأي طالبة بالخروج إلا مع محرمها المعتمد</div></div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">٥</div>
+        <span class="section-icon">🏥</span>
+        <h3 class="section-title">خطة الاستجابة للحالات الطبية الطارئة</h3>
+      </div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">تشمل: الإغماء، النوبات التشنجية، الحساسية الحادة، الإصابات الجسدية، الحالات النفسية الحرجة.</p>
+      <div class="steps">
+        <div class="step-row step-odd"><div class="step-num">١</div><div class="step-text">تقييم الحالة بهدوء وعدم التسبب في ذعر جماعي بين الطالبات</div></div>
+        <div class="step-row step-even"><div class="step-num">٢</div><div class="step-text">إبلاغ المسعفة المدرسية والمرشدة الطلابية فوراً</div></div>
+        <div class="step-row step-odd"><div class="step-num">٣</div><div class="step-text">الاتصال بالإسعاف <strong>911</strong> عند وجود تهديد للحياة</div></div>
+        <div class="step-row step-even"><div class="step-num">٤</div><div class="step-text">توفير مكان هادئ وآمن للمصابة بعيداً عن التجمعات</div></div>
+        <div class="step-row step-odd"><div class="step-num">٥</div><div class="step-text">التواصل مع ولية أمر الطالبة أو محرمها فوراً وإبلاغه بحالتها</div></div>
+        <div class="step-row step-even"><div class="step-num">٦</div><div class="step-text">مرافقة الطالبة إلى المستشفى بحضور إحدى المنسوبات وعدم تركها وحدها</div></div>
+        <div class="step-row step-odd"><div class="step-num">٧</div><div class="step-text">توثيق الحادثة في سجل الحوادث الطبية المدرسي</div></div>
+      </div>
+      <div class="alert alert-blue">
+        <span class="alert-icon">ℹ️</span>
+        <span class="alert-text">ملاحظة خاصة — المنسوبات الحوامل: على منسقة الأمن والسلامة الاحتفاظ بسجل سري يتضمن أسماء المنسوبات الحوامل ومواعيد ولادتهن المتوقعة، وتخصيص مسارات إخلاء مناسبة لهن.</span>
+      </div>
+      <div class="card">
+        <div class="card-title">محتويات حقيبة الإسعافات الأولية</div>
+        <ul class="bullet-list">
+          <li>لصقات ومطهرات للجروح والخدوش</li>
+          <li>أدوية إسعاف لحالات الحساسية الحادة</li>
+          <li>مقياس حرارة ومقياس ضغط الدم</li>
+          <li>ضمادات وأدوية تخفيف الألم</li>
+          <li>قائمة بأرقام الطوارئ الطبية والمستشفيات القريبة</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">٦</div>
+        <span class="section-icon">🚨</span>
+        <h3 class="section-title">خطة الاستجابة للحوادث الأمنية</h3>
+      </div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">تشمل: التهديدات الخارجية، محاولات الاختطاف، التحرش، الشجارات، وأي موقف يهدد أمن الطالبات والمنسوبات.</p>
+      <div class="sub-header">بروتوكول الإغلاق الأمني</div>
+      <div class="steps">
+        <div class="step-row step-odd"><div class="step-num">١</div><div class="step-text">إغلاق جميع مداخل المدرسة وتأمينها فوراً ومنع أي دخول أو خروج</div></div>
+        <div class="step-row step-even"><div class="step-num">٢</div><div class="step-text">إبقاء الطالبات داخل الفصول وإغلاق الستائر والأبواب</div></div>
+        <div class="step-row step-odd"><div class="step-num">٣</div><div class="step-text">الاتصال بالشرطة <strong>999</strong> وإبلاغ مديرة المدرسة وإدارة التعليم</div></div>
+        <div class="step-row step-even"><div class="step-num">٤</div><div class="step-text">عدم تسليم أي طالبة لأي شخص حتى انتهاء الحادثة رسمياً</div></div>
+        <div class="step-row step-odd"><div class="step-num">٥</div><div class="step-text">انتظار التأكيد الرسمي من الجهات الأمنية قبل رفع الإغلاق</div></div>
+        <div class="step-row step-even"><div class="step-num">٦</div><div class="step-text">تسليم الطالبات لأولياء أمورهن ومحارمهن المعتمدين فقط بعد انتهاء الحادثة</div></div>
+      </div>
+      <div class="alert alert-red">
+        <span class="alert-icon">⚠️</span>
+        <span class="alert-text">تذكير مهم: لا يجوز تسليم أي طالبة لشخص غير مسجل في نظام ولي الأمر حتى في حالات الطوارئ إلا بإذن رسمي من مديرة المدرسة.</span>
+      </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="section" id="s7">
+      <div class="section-header">
+        <div class="section-num">٧</div>
+        <span class="section-icon">💨</span>
+        <h3 class="section-title">خطة الاستجابة لتسرب الغاز</h3>
+      </div>
+      <div class="alert alert-red">
+        <span class="alert-icon">⚠️</span>
+        <span class="alert-text">لا تقتربي من مصدر التسرب — لا تشعلي أي شيء — اخرجي فوراً</span>
+      </div>
+      <div class="steps">
+        <div class="step-row step-odd"><div class="step-num">١</div><div class="step-text">إخلاء المبنى فوراً دون التوقف لأخذ ممتلكات شخصية</div></div>
+        <div class="step-row step-even"><div class="step-num">٢</div><div class="step-text">عدم تشغيل أي أجهزة كهربائية أو مفاتيح الإضاءة عند الخروج</div></div>
+        <div class="step-row step-odd"><div class="step-num">٣</div><div class="step-text">فتح جميع الأبواب والنوافذ أثناء الإخلاء لتهوية المبنى</div></div>
+        <div class="step-row step-even"><div class="step-num">٤</div><div class="step-text">الاتصال بشركة الغاز وفرق الطوارئ <strong>911</strong> من خارج المبنى فقط</div></div>
+        <div class="step-row step-odd"><div class="step-num">٥</div><div class="step-text">منع الجميع من دخول المبنى حتى تصريح الجهات المختصة</div></div>
+        <div class="step-row step-even"><div class="step-num">٦</div><div class="step-text">تقديم الإسعافات الأولية لمن أصابتهن أعراض التسمم</div></div>
+      </div>
+    </div>
+
+    <!-- S8 -->
+    <div class="section" id="s8">
+      <div class="section-header">
+        <div class="section-num">٨</div>
+        <span class="section-icon">🌧️</span>
+        <h3 class="section-title">أدوار المدرسة والطالبات والأسرة في الأجواء الماطرة</h3>
+      </div>
+      <div class="alert alert-orange">
+        <span class="alert-icon">🌧️</span>
+        <span class="alert-text">في الأجواء الماطرة السلامة أولاً.. يوم ممطر يمكن أن يكون آمناً ومثمراً بالتعاون الحقيقي بين المدرسة والطالبة والأسرة.</span>
+      </div>
+      <div class="three-col">
+        <div class="role-col">
+          <div class="role-col-head school">🏫 دور المدرسة</div>
+          <ul class="bullet-list">
+            <li>متابعة تحذيرات هيئة الأرصاد يومياً في موسم الأمطار</li>
+            <li>التأكد من عدم وجود تجمعات مياه في الساحات</li>
+            <li>إرسال تنبيهات مبكرة لأولياء الأمور عند أي تعليق</li>
+            <li>تنسيق استلام الطالبات مع المحارم بشكل منظم</li>
+          </ul>
+        </div>
+        <div class="role-col">
+          <div class="role-col-head student">🎒 دور الطالبة</div>
+          <ul class="bullet-list">
+            <li>ارتداء معطف واقٍ وحذاء مناسب لتفادي الانزلاق</li>
+            <li>تجنب اللعب في مياه الأمطار لخطر الصعق</li>
+            <li>تجنب الطرق المنخفضة ومجاري السيول</li>
+            <li>الإبلاغ فوراً عن أي تجمع مياه</li>
+          </ul>
+        </div>
+        <div class="role-col">
+          <div class="role-col-head family">👨‍👩‍👧 دور الأسرة</div>
+          <ul class="bullet-list">
+            <li>متابعة أخبار الطقس ونشرات هيئة الأرصاد</li>
+            <li>تجهيز البنت بوسائل الوقاية الكاملة</li>
+            <li>عدم الإرسال في الأجواء الخطرة</li>
+            <li>التجاوب فور وصول التنبيه من المدرسة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- S9 -->
+    <div class="section" id="s9">
+      <div class="section-header">
+        <div class="section-num">٩</div>
+        <span class="section-icon">🌪️</span>
+        <h3 class="section-title">الوقاية من الرياح والغبار والبراكين</h3>
+      </div>
+      <div class="card">
+        <div class="card-title">🌪️ الرياح والأعاصير</div>
+        <div class="sub-header">قبل وأثناء الرياح</div>
+        <ul class="bullet-list">
+          <li>متابعة النشرات الجوية وإبقاء الطالبات داخل الفصول</li>
+          <li>إغلاق جميع أبواب ونوافذ المدرسة محكماً</li>
+          <li>تأجيل أي نشاط أو رحلة خارجية عند وجود تحذيرات</li>
+        </ul>
+        <div class="sub-header">بعد انتهاء الرياح</div>
+        <ul class="bullet-list">
+          <li>عدم الخروج حتى التأكد من الهدوء عبر النشرات الرسمية</li>
+          <li>تفقد المبنى وعدم الاقتراب من أسلاك كهربائية متدلية</li>
+          <li>إبلاغ الدفاع المدني <strong>998</strong> عن أي أضرار</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🌫️ موجات الغبار والأتربة</div>
+        <div class="alert alert-orange" style="margin-bottom:10px">
+          <span class="alert-icon">⚠️</span>
+          <span class="alert-text">خاص بمرضى الربو والجهاز التنفسي: لا يُسمح بتواجدهن خارج الفصول أثناء موجات الغبار</span>
+        </div>
+        <ul class="bullet-list">
+          <li>إغلاق الأبواب والنوافذ محكماً وتأجيل أوقات الفسحة الخارجية</li>
+          <li>توفير كمامات للطالبات المصابات بالربو أو أمراض الجهاز التنفسي</li>
+          <li>إغلاق نوافذ الحافلة المدرسية وتشغيل التكييف</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🌋 البراكين</div>
+        <ul class="bullet-list">
+          <li>إغلاق جميع مداخل التهوية والنوافذ والأبواب محكماً</li>
+          <li>تجميع الطالبات في قاعات داخلية مغلقة بعيدة عن الأسطح</li>
+          <li>توزيع كمامات أو قماش مبلل لتجنب استنشاق الرماد البركاني</li>
+          <li>انتظار التعليمات الرسمية من الدفاع المدني قبل أي قرار بالإخلاء</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S10 -->
+    <div class="section" id="s10">
+      <div class="section-header">
+        <div class="section-num">١٠</div>
+        <span class="section-icon">📞</span>
+        <h3 class="section-title">أرقام الطوارئ والجهات المعنية</h3>
+      </div>
+      <div class="contacts-grid">
+        <div class="contact-card main">
+          <div class="contact-number">911</div>
+          <div class="contact-name">الطوارئ الموحدة</div>
+          <div class="contact-note">للحالات الحرجة والطارئة</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-number">998</div>
+          <div class="contact-name">الدفاع المدني</div>
+          <div class="contact-note">حرائق وكوارث طبيعية</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-number">997</div>
+          <div class="contact-name">الهلال الأحمر</div>
+          <div class="contact-note">الإسعاف والنقل الطبي</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-number">999</div>
+          <div class="contact-name">الشرطة</div>
+          <div class="contact-note">الحوادث الأمنية</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-number" style="font-size:18px">920001222</div>
+          <div class="contact-name">شركة الكهرباء</div>
+          <div class="contact-note">انقطاع الكهرباء</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-number" style="font-size:18px">920002020</div>
+          <div class="contact-name">شركة الغاز</div>
+          <div class="contact-note">تسريبات الغاز</div>
+        </div>
+      </div>
+      <table class="roles-table">
+        <thead><tr><th>الجهة</th><th>الرقم</th><th>ملاحظات</th></tr></thead>
+        <tbody>
+          <tr><td class="role-name">إدارة تعليم المنطقة</td><td style="color:var(--red);font-weight:700">____________</td><td>الرقم الإداري المختص</td></tr>
+          <tr><td class="role-name">مديرة المدرسة — فاطمة صميلي</td><td style="color:var(--red);font-weight:700">____________</td><td>للتنسيق الداخلي</td></tr>
+          <tr><td class="role-name">منسقة الأمن — فاطمة باصبرين</td><td style="color:var(--red);font-weight:700">____________</td><td>التنسيق الميداني</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- S11 -->
+    <div class="section" id="s11">
+      <div class="section-header">
+        <div class="section-num">١١</div>
+        <span class="section-icon">✅</span>
+        <h3 class="section-title">قائمة التحقق الفصلية للجاهزية</h3>
+      </div>
+      <p style="font-size:13px;color:#555;margin-bottom:14px">تُعبأ من قِبَل منسقة الأمن والسلامة <strong>فاطمة باصبرين</strong> مرة كل فصل دراسي.</p>
+      <div class="card" style="padding:0">
+        <ul class="checklist" id="checklist">
+          <li><div class="check-box" onclick="toggle(this)"></div>تم تحديد فريق إدارة الأزمات وتوزيع الأدوار بشكل رسمي</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>تم إجراء تدريب الإخلاء هذا الفصل</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>طفايات الحريق سارية المفعول وموزعة بشكل صحيح</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>لافتات مخارج الطوارئ واضحة ومضاءة</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>حقيبة الإسعافات الأولية مكتملة وصالحة</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>أرقام الطوارئ معلّقة في مكان بارز</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>تم تحديث بيانات أولياء الأمور والمحارم المعتمدين</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>المنسوبات الجديدة حضرن تدريب الطوارئ</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>مخارج الطوارئ خالية من العوائق</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>خطة الإخلاء معلّقة في كل فصل دراسي</li>
+          <li><div class="check-box" onclick="toggle(this)"></div>سجل المنسوبات الحوامل محدّث لدى منسقة الأمن والسلامة</li>
+        </ul>
+      </div>
+      <div id="progress-wrap" style="margin-top:12px;background:var(--white);border-radius:10px;border:1px solid var(--border);padding:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:13px;font-weight:700;color:var(--dark)">نسبة الجاهزية</span>
+          <span id="progress-text" style="font-size:13px;font-weight:700;color:var(--green)">0 / 11</span>
+        </div>
+        <div style="background:var(--border);border-radius:20px;height:8px;overflow:hidden">
+          <div id="progress-bar" style="height:100%;background:var(--green);border-radius:20px;width:0%;transition:width 0.3s"></div>
+        </div>
+      </div>
+      <div class="alert alert-orange" style="margin-top:14px">
+        <span class="alert-icon">📌</span>
+        <span class="alert-text">الجاهزية المسبقة تنقذ الأرواح. راجعي هذا الملف مع فريقك في بداية كل فصل دراسي. — منسقة الأمن: فاطمة باصبرين</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  function toggle(el){
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+  function updateProgress(){
+    const total=document.querySelectorAll('.check-box').length;
+    const done=document.querySelectorAll('.check-box.checked').length;
+    document.getElementById('progress-text').textContent=done+' / '+total;
+    document.getElementById('progress-bar').style.width=Math.round(done/total*100)+'%';
+  }
+  const navItems=document.querySelectorAll('.nav-item');
+  const sections=document.querySelectorAll('.section');
+  window.addEventListener('scroll',()=>{
+    let current='';
+    sections.forEach(s=>{
+      if(window.scrollY>=s.offsetTop-120) current=s.id;
+    });
+    navItems.forEach(n=>{
+      n.classList.toggle('active', n.getAttribute('href')==='#'+current);
+    });
+  });
+</script>
+</body>
+</html>
